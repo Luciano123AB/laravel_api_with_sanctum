@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Services\ApiResponse;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
@@ -13,7 +14,7 @@ class ClientController extends Controller
     public function index()
     {
         //Return all clients in the database:
-        return response()->json(Client::all(), 200);
+        return ApiResponse::success(Client::all());
     }
 
     /**
@@ -31,13 +32,7 @@ class ClientController extends Controller
         //Add a new client to the database:
         $client = Client::create($request->all());
 
-        return response()->json(
-            [
-                "message" => "Client created successfully.",
-                "data" => $client
-            ],
-            200
-        );
+        return ApiResponse::success($client);
     }
 
     /**
@@ -51,9 +46,9 @@ class ClientController extends Controller
 
         //Return a response:
         if ($client) {
-            return response()->json($client, 200);
+            return ApiResponse::success($client);
         } else {
-            return response()->json(["message" => "Client not found."], 404);
+            return ApiResponse::error("Client not found.");
         }
     }
 
@@ -74,15 +69,9 @@ class ClientController extends Controller
 
         if ($client) {
             $client->update($request->all());
-            return response()->json(
-                [
-                    "message" => "Client updated successfully.",
-                    "data" => $client
-                ],
-                404
-            );
+            return ApiResponse::success($client);
         } else {
-            return response()->json(["message" => "Client not found."], 404);
+            return ApiResponse::error("Client not found.");
         }
     }
 
@@ -96,14 +85,9 @@ class ClientController extends Controller
 
         if ($client) {
             $client->delete();
-            return response()->json(
-                [
-                    "message" => "Client deleted successfully."
-                ],
-                404
-            );
+            return ApiResponse::success("Client deleted successfully.");
         } else {
-            return response()->json(["message" => "Client not found."], 404);
+            return ApiResponse::error("Client not found.");
         }
     }
 }
