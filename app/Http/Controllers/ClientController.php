@@ -91,6 +91,19 @@ class ClientController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        //Delete the client:
+        $client = Client::find($id);
+
+        if ($client) {
+            $client->delete();
+            return response()->json(
+                [
+                    "message" => "Client deleted successfully."
+                ],
+                404
+            );
+        } else {
+            return response()->json(["message" => "Client not found."], 404);
+        }
     }
 }
