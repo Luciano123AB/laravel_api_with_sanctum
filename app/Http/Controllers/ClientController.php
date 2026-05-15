@@ -45,7 +45,16 @@ class ClientController extends Controller
      */
     public function show(string $id)
     {
-        //
+        
+        //Show client details:
+        $client = Client::find($id);
+
+        //Return a response:
+        if ($client) {
+            return response()->json($client, 200);
+        } else {
+            return response()->json(["message" => "Client not found."], 404);
+        }
     }
 
     /**
