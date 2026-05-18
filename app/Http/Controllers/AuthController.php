@@ -33,7 +33,7 @@ class AuthController extends Controller
         // $token = $user->createToken($user->name)->plainTextToken;
 
         //Definir o tempo de expiração para o token:
-        $token = $user->createToken($user->name, ["*"], now()->addHour())->plainTextToken;
+        $token = $user->createToken($user->name, ["clients:list", "clients:detail"], now()->addHour())->plainTextToken;
 
         //Return the access token for the api requests:
         return ApiResponse::success(
