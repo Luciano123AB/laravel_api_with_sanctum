@@ -28,7 +28,12 @@ class AuthController extends Controller
 
         //Authenticate user:
         $user = auth()->user();
-        $token = $user->createToken($user->name)->plainTextToken;
+
+        //Assume o tempo de expiração que está configurado no Sanctum:
+        // $token = $user->createToken($user->name)->plainTextToken;
+
+        //Definir o tempo de expiração para o token:
+        $token = $user->createToken($user->name, ["*"], now()->addHour())->plainTextToken;
 
         //Return the access token for the api requests:
         return ApiResponse::success(
