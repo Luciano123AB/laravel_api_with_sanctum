@@ -14,3 +14,4 @@ Route::apiResource("clients", ClientController::class)->middleware("auth:sanctum
 
 //Auth routes:
 Route::post("/login", [AuthController::class, "login"]);
+Route::post("/logout", [AuthController::class, "logout"])->middleware("auth:sanctum");
